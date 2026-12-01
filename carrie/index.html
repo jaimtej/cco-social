@@ -44,6 +44,7 @@ h1{font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;ma
 .type{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:5px 9px;background:var(--green);color:var(--cream)}
 h2{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.15;margin:4px 0 12px}
 .thumbs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.pick{margin:0 0 14px}.pick b{display:block;font-weight:500;margin-bottom:6px}.pick video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;background:#000;margin-bottom:8px}
 .thumbs img{height:120px;width:auto;flex:0 0 auto;border:1px solid var(--rule)}
 .btn{display:block;width:100%;font:inherit;font-weight:500;font-size:16px;letter-spacing:.04em;padding:14px;border:0;background:var(--green);color:var(--cream);cursor:pointer;text-align:center;text-decoration:none}
 .btn.light{background:transparent;color:var(--ink);border:1px solid var(--rule);margin-top:8px}
@@ -291,9 +292,10 @@ Carrie & Co. | Keller Williams
  files:[1,2,3,4,5].map(n=>'tiktok/down20-'+n+'.jpg'),
  tips:['Title: You may not need 20% down','Add the photos in order, then pick a calm instrumental sound'],
  cap:`First-time buyer in Jacksonville? You may not need 20% down. FL Assist, Hometown Heroes, HFA Preferred PLUS and Jacksonville's H2H program can help with your down payment and closing costs. Ask us which ones fit you. 📞 904-309-9303 Carrie & Co. | Keller Williams #FirstTimeHomeBuyer #DownPaymentAssistance #JacksonvilleRealEstate #FloridaHomes`},
-{ch:'tt',id:'tt-orlando',when:'Tue Dec 1 · 6:00 PM',type:'Video · add a sound in TikTok',title:'Orlando or Jacksonville?',
- files:['ready/orlando-vs-jax/cco-orlando-vs-jax-reel.mp4'],
- tips:['Title: Orlando or Jacksonville?','No music on this file: tap Add sound in TikTok and pick a calm instrumental'],
+{ch:'tt',id:'tt-orlando',when:'Tue Dec 1 · 6:00 PM',type:'Video · pick a version',title:'Orlando or Jacksonville?',
+ pick:[['A · Calm piano','ready/orlando-vs-jax/cco-orlando-vs-jax-calm.mp4'],['B · Inspirational','ready/orlando-vs-jax/cco-orlando-vs-jax-inspire.mp4'],['C · Kulakovka','ready/orlando-vs-jax/cco-orlando-vs-jax-kulakovka.mp4'],['D · No music (add a sound in TikTok)','ready/orlando-vs-jax/cco-orlando-vs-jax-reel.mp4']],
+ files:['ready/orlando-vs-jax/cco-orlando-vs-jax-calm.mp4'],
+ tips:['Title: Orlando or Jacksonville?','Play each version, then save the one you like','Tell Jaime which one you used so Facebook and Instagram get the same'],
  cap:`Orlando or Jacksonville? Median price in Duval was $345,000 in September vs. about $432,000 around Orlando, and home insurance runs about $2,786 a year in Duval vs. $3,610 in Orange County. Orlando has the theme parks. Jacksonville has 22 miles of beaches. 📞 904-309-9303 Carrie & Co. | Keller Williams #MovingToJacksonville #OrlandoVsJacksonville #MovingToFlorida #FloridaLiving`},
 {ch:'tt',id:'tt-truecost',when:'Wed Dec 2 · 6:00 PM',type:'Photos · 5',title:'The price is just the start',
  files:[1,2,3,4,5].map(n=>'tiktok/truecost-'+n+'.jpg'),
@@ -515,23 +517,24 @@ POSTS.forEach(p=>{
   <button class="undo" type="button">Done ✓ · Undo</button>
   <div class="body">
   ${imgs.length?`<div class="thumbs">${imgs.map(f=>`<img src="${RAW+f}" alt="${esc(name(f))}" loading="lazy">`).join('')}</div>`:''}
-  <button class="btn save" type="button">Save to Photos</button>
+  ${p.pick?p.pick.map(([l,f],i)=>`<div class="pick"><b>${esc(l)}</b><video src="${RAW+f}" controls playsinline preload="metadata"></video><button class="btn save" type="button" data-f="${esc(f)}">Save ${esc(l.split(' ·')[0])} to Photos</button></div>`).join(''):`<button class="btn save" type="button">Save to Photos</button>`}
   <div class="status"></div>
-  <p class="files">Or open one at a time: ${p.files.map(f=>`<a href="${RAW+f}" target="_blank" rel="noopener">${esc(name(f))}</a>`).join(' · ')}</p>
+  <p class="files">Or open one at a time: ${(p.pick?p.pick.map(x=>x[1]):p.files).map(f=>`<a href="${RAW+f}" target="_blank" rel="noopener">${esc(name(f))}</a>`).join(' · ')}</p>
   <div class="tips"><b>Before you post</b><ul>${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
   ${p.cap?`<div class="caplabel">Caption</div><p class="caption">${esc(p.cap)}</p><button class="btn light copy" type="button">Copy caption</button>`:''}
   <label class="check"><input type="checkbox"> Posted / Scheduled</label>
   </div>`;
   const st=c.querySelector('.status');
-  c.querySelector('.save').addEventListener('click',async e=>{
+  c.querySelectorAll('.save').forEach(sb=>sb.addEventListener('click',async e=>{
     const b=e.currentTarget; b.disabled=true; st.textContent='Getting files ready…';
+    const want=b.dataset.f?[b.dataset.f]:p.files;
     try{
-      const files=await Promise.all(p.files.map(async f=>{const r=await fetch(RAW+f);const bl=await r.blob();return new File([bl],name(f),{type:isVid(f)?'video/mp4':(/\.jpe?g$/i.test(f)?'image/jpeg':'image/png')})}));
+      const files=await Promise.all(want.map(async f=>{const r=await fetch(RAW+f);const bl=await r.blob();return new File([bl],name(f),{type:isVid(f)?'video/mp4':(/\.jpe?g$/i.test(f)?'image/jpeg':'image/png')})}));
       if(navigator.canShare&&navigator.canShare({files})){st.textContent='';await navigator.share({files});}
       else{files.forEach(fl=>{const a=document.createElement('a');a.href=URL.createObjectURL(fl);a.download=fl.name;document.body.appendChild(a);a.click();a.remove()});st.textContent='Downloaded. Check your Downloads folder.';}
     }catch(err){ if(err&&err.name==='AbortError'){st.textContent='';} else {st.textContent="That didn't work. Use the links below to open each file, then save it.";} }
     b.disabled=false;
-  });
+  }));
   const cp=c.querySelector('.copy');
   if(cp)cp.addEventListener('click',()=>{
     const done=()=>{cp.textContent='Copied ✓';setTimeout(()=>cp.textContent='Copy caption',1800)};
