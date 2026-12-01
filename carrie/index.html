@@ -66,8 +66,7 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
   <div class="eyebrow">Carrie &amp; Co. | Keller Williams</div>
   <h1>Posting list</h1>
   <nav class="tabs" role="tablist">
-    <button type="button" data-ch="ig" class="on">Instagram</button>
-    <button type="button" data-ch="tt">TikTok</button>
+    <button type="button" data-ch="tt" class="on">TikTok</button>
     <button type="button" data-ch="carrie">Carrie's page</button>
   </nav>
   <p class="acct" id="acct"></p>
@@ -90,7 +89,7 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
   </ul>
 </details>
 <main><div id="list"></div><div id="donewrap" hidden><div class="donehead">Posted / Scheduled</div><div id="donelist"></div></div></main>
-<footer>Facebook: when posting on Instagram, turn on "Share to Facebook" so it goes to the Page too. Questions? Text Jaime. Posts move to Posted / Scheduled automatically after their day passes. Checkmarks are saved on this phone only.</footer>
+<footer>Team Instagram and Facebook posts go out automatically now, so they aren't on this list. Questions? Text Jaime. Posts move to Posted / Scheduled automatically after their day passes. Checkmarks are saved on this phone only.</footer>
 </div>
 <script>
 const RAW='https://raw.githubusercontent.com/jaimtej/cco-social/main/';
@@ -292,17 +291,17 @@ Carrie & Co. | Keller Williams
  files:[1,2,3,4,5].map(n=>'tiktok/down20-'+n+'.jpg'),
  tips:['Title: You may not need 20% down','Add the photos in order, then pick a calm instrumental sound'],
  cap:`First-time buyer in Jacksonville? You may not need 20% down. FL Assist, Hometown Heroes, HFA Preferred PLUS and Jacksonville's H2H program can help with your down payment and closing costs. Ask us which ones fit you. 📞 904-309-9303 Carrie & Co. | Keller Williams #FirstTimeHomeBuyer #DownPaymentAssistance #JacksonvilleRealEstate #FloridaHomes`},
-{ch:'tt',id:'tt-orlando',when:'Tue Dec 1 · 6:00 PM',type:'Video · music included',title:'Orlando or Jacksonville?',
- files:['ready/orlando-vs-jax/cco-orlando-vs-jax-music.mp4'],
- tips:['Title: Orlando or Jacksonville?','Music is already on it'],
+{ch:'tt',id:'tt-orlando',when:'Tue Dec 1 · 6:00 PM',type:'Video · add a sound in TikTok',title:'Orlando or Jacksonville?',
+ files:['ready/orlando-vs-jax/cco-orlando-vs-jax-reel.mp4'],
+ tips:['Title: Orlando or Jacksonville?','No music on this file: tap Add sound in TikTok and pick a calm instrumental'],
  cap:`Orlando or Jacksonville? Median price in Duval was $345,000 in September vs. about $432,000 around Orlando, and home insurance runs about $2,786 a year in Duval vs. $3,610 in Orange County. Orlando has the theme parks. Jacksonville has 22 miles of beaches. 📞 904-309-9303 Carrie & Co. | Keller Williams #MovingToJacksonville #OrlandoVsJacksonville #MovingToFlorida #FloridaLiving`},
 {ch:'tt',id:'tt-truecost',when:'Wed Dec 2 · 6:00 PM',type:'Photos · 5',title:'The price is just the start',
  files:[1,2,3,4,5].map(n=>'tiktok/truecost-'+n+'.jpg'),
  tips:['Title: The price is just the start','Add the photos in order, then pick a calm instrumental sound'],
  cap:`The price is just the start. In Duval, budget for property taxes, homeowners and flood insurance, maintenance and any HOA or CDD fees. Two homes at the same price can have very different monthly costs. 📞 904-309-9303 Carrie & Co. | Keller Williams #HomeBuyingTips #JacksonvilleRealEstate #FirstTimeHomeBuyer #FloridaHomes`},
-{ch:'tt',id:'tt-johnson',when:'Thu Dec 3 · 6:00 PM',type:'Video · music included',title:'New townhomes near UF Jacksonville',
+{ch:'tt',id:'tt-johnson',when:'Thu Dec 3 · 6:00 PM',type:'Video · add a sound in TikTok',title:'New townhomes near UF Jacksonville',
  files:['ready/johnson-commons/cco-johnson-commons.mp4'],
- tips:['Title: New townhomes near UF Jacksonville','Music is already on it','Turn on "Disclose content" then "Your brand"','Check with Jaime that the $30K flex cash is still live'],
+ tips:['Title: New townhomes near UF Jacksonville','No music on this file: tap Add sound in TikTok and pick a calm instrumental','Turn on "Disclose content" then "Your brand"','Check with Jaime that the $30K flex cash is still live'],
  cap:`Something new just opened in Downtown Jacksonville: UF Jacksonville's graduate campus in LaVilla. A few blocks away, Johnson Commons by Breeze Homes has modern three-story townhomes by the Emerald Trail, and select homes come with up to $30K in flex cash right now. 📞 904-309-9303 Carrie & Co. | Keller Williams #DowntownJax #LaVilla #UFJacksonville #NewConstruction`},
 {ch:'tt',id:'tt-flood',when:'Fri Dec 4 · 6:00 PM',type:'Photo',title:'Check the flood zone first',
  files:['tiktok/flood-1.jpg'],
@@ -545,7 +544,7 @@ POSTS.forEach(p=>{
 });
 const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 function isPast(p){const m=/([A-Z][a-z]{2}) (\d{1,2})/.exec(p.when.replace(/^[A-Z][a-z]{2} /,''));if(!m||!(m[1] in MON))return false;const end=new Date(2026,MON[m[1]],+m[2],23,59,59);return end<new Date();}
-let CH=(()=>{try{return localStorage.getItem('cco-posting-ch')||'ig'}catch(e){return 'ig'}})();
+let CH=(()=>{try{const c=localStorage.getItem('cco-posting-ch');return (c==='tt'||c==='carrie')?c:'tt'}catch(e){return 'tt'}})();
 const ACCT={ig:'Team Instagram: @carrieandco_kw',tt:'TikTok: @CarrieandCo.KW',carrie:"Carrie's Instagram"};
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{CH=b.dataset.ch;try{localStorage.setItem('cco-posting-ch',CH)}catch(e){}render()}));
 function render(){
