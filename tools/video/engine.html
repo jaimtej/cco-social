@@ -41,6 +41,8 @@ html,body{margin:0;background:#20231f}
 .q .h{font:500 62px/1.05 Corm;margin-top:10px}
 .q .s{font:italic 500 44px/1.1 CormI;color:#cfc8b4;margin-top:6px}
 .row{height:74px}
+.hook .ti{font-size:116px;line-height:1.0}
+.hook .tx{top:1000px}
 </style></head><body>
 <div id="stage"><img class="mono" src="file:///home/claude/ferrell/build/mono-cream.svg"><div class="brand">Carrie &amp; Co. &nbsp;|&nbsp; Keller Williams</div></div>
 <script src="SPECFILE"></script>
@@ -49,7 +51,7 @@ const S=window.SPEC;const AREA=window.AREA||4.0;let t0=0;S.forEach(s=>{s.d=s.d||
 const st=document.getElementById('stage');
 const esc=x=>String(x).replace(/&/g,'&amp;');
 const words=t=>esc(t).split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');
-S.forEach((s,i)=>{const el=document.createElement('div');el.className='scene'+(s.kind==='end'?' end':'')+(s.img?'':' np');el.style.zIndex=i+1;
+S.forEach((s,i)=>{const el=document.createElement('div');el.className='scene'+(s.kind==='end'?' end':'')+(s.kind==='hook'?' hook':'')+(s.img?'':' np');el.style.zIndex=i+1;
 let tx=s.eb?`<div class="eb"><i>&amp;</i>${esc(s.eb)}</div>`:'';
 if(s.pre)tx+=`<div class="pre">${esc(s.pre)}</div>`;
 if(s.num)tx+=`<div class="num" data-n="${s.num}">${esc(s.num)}</div>`;
