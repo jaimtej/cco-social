@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Corm;src:url(file:///home/claude/fonts/CormorantGaramond[wght].ttf);font-weight:300 700}
+@font-face{font-family:CormI;src:url(file:///home/claude/fonts/CormorantGaramond-Italic[wght].ttf);font-weight:300 700}
+@font-face{font-family:Jost;src:url(file:///home/claude/fonts/Jost[wght].ttf);font-weight:100 900}
+@font-face{font-family:Pinyon;src:url(file:///home/claude/fonts/PinyonScript-Regular.ttf)}
+html,body{margin:0;background:#20231f}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#20231f;color:#f2eee5}
+.scene{position:absolute;inset:0;visibility:hidden}
+.ph{position:absolute;left:0;top:0;width:1080px;height:1240px;overflow:hidden}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(32,35,31,.55) 0%,rgba(32,35,31,0) 22%,rgba(32,35,31,0) 55%,rgba(32,35,31,.85) 88%,#20231f 100%)}
+.tx{position:absolute;left:84px;right:150px;top:1050px}
+.eb{font:500 25px Jost;letter-spacing:.3em;color:#cfc8b4;text-transform:uppercase;white-space:nowrap}
+.eb i{font:italic 500 34px CormI;letter-spacing:0;margin-right:16px;color:#cfc8b4}
+.ti{font:500 104px/1.02 Corm;letter-spacing:-.015em;margin-top:22px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block}
+.st{font:italic 500 58px/1.1 CormI;color:#e6e1d5;margin-top:6px}
+.rows{margin-top:46px}
+.row{display:flex;align-items:baseline;gap:22px;height:78px}
+.lb{font:500 23px Jost;letter-spacing:.22em;text-transform:uppercase;color:#cfc8b4;white-space:nowrap}
+.ld{flex:1;height:2px;background-image:linear-gradient(90deg,#6e7166 50%,transparent 50%);background-size:4px 2px;transform-origin:left;align-self:center;margin-top:10px}
+.dt{font:500 52px Corm;font-variant-numeric:lining-nums;white-space:nowrap}
+.mono{position:absolute;left:66px;top:84px;width:116px;z-index:50}
+.brand{position:absolute;left:84px;right:84px;top:1648px;font:500 22px Jost;letter-spacing:.3em;color:#9d9886;z-index:50;white-space:nowrap}
+.script{font:76px/1 Pinyon;color:#f2eee5;margin-top:4px}
+.big{font:500 30px Jost;letter-spacing:.06em;color:#e6e1d5;margin-top:40px}
+.cta{display:inline-block;margin-top:44px;border:2px solid #cfc8b4;padding:22px 34px;font:500 28px Jost;letter-spacing:.2em;text-transform:uppercase;color:#f2eee5}
+.end .tx{right:84px}.end .ti{font-size:90px}.phone{font:500 44px Corm;margin-top:26px;font-variant-numeric:lining-nums}
+</style></head><body>
+<div id="stage"><img class="mono" src="file:///home/claude/ferrell/build/mono-cream.svg"><div class="brand">Carrie &amp; Co. &nbsp;|&nbsp; Keller Williams</div></div>
+<script>
+const S=[
+{img:'skyline',pos:'50% 50%',kind:'cover',eb:'Jacksonville 2026',ti:'The Holiday Guide.',script:'lights, markets & parades',big:'43 local picks · 6 parts of town',d:3.6},
+{img:'luminaria',pos:'50% 60%',eb:'Riverside, Avondale & San Marco',ti:'By candlelight.',st:'Luminaria nights by the river.',rows:[['Riverside Arts Market','Weekends to Dec 27'],['San Marco Luminaria','Sat Dec 19'],['Riverside Avondale Luminaria','Sun Dec 20']]},
+{img:'downtown',pos:'50% 50%',eb:'Downtown & Northside',ti:'The river, lit up.',st:'ZOOLights to midnight fireworks.',rows:[['ZOOLights','Through Jan 3'],['Springfield Home Tour','Fri Dec 11'],["New Year's Eve fireworks",'Thu Dec 31']]},
+{img:'beaches',pos:'50% 50%',eb:'The Beaches',ti:'By the sea.',st:'Lifeguard chairs in lights.',rows:[['Deck the Chairs','Through Jan 1'],['Jax Beach Holiday Market','Sundays to Dec 27'],['Christmas at the Cabin','Thu Dec 17']]},
+{img:'garden',pos:'50% 35%',eb:'Southside & Mandarin',ti:'A garden aglow.',st:'And a drive-through light show.',rows:[['Glowing Gardens','Through Jan 3'],['Blackhawk Bluff Lights','Through Dec 25'],['Photos with Santa','Through Dec 24']]},
+{img:'staug',pos:'50% 50%',eb:'St. Johns County',ti:'Nights of Lights.',st:'Trolleys, a regatta and a farmstead.',rows:[['Nights of Lights','Through Jan 18'],['Regatta of Lights','Sat Dec 12'],['Ancient City Farmstead','Dec 18 to 22']]},
+{img:'amelia',pos:'50% 62%',eb:'Fernandina & Amelia Island',ti:'Dickens on Centre.',st:"And a shrimp drop at New Year's.",rows:[['Tidings and Twinkle','Thu Dec 10'],['Dickens on Centre','Dec 11 to 13'],["New Year's Eve Shrimp Drop",'Thu Dec 31']]},
+{img:'bokeh',pos:'50% 50%',kind:'end',ti:'Pick your part of town.',st:'Riverside to Amelia Island.',d:3.8}
+];
+const AREA=4.1;let t0=0;S.forEach(s=>{s.d=s.d||AREA;s.s=t0;t0+=s.d});window.TOTAL=t0;
+const st=document.getElementById('stage');
+const words=t=>t.split(' ').map(w=>`<span class="w"><span>${w}</span></span>`).join(' ');
+S.forEach((s,i)=>{const el=document.createElement('div');el.className='scene'+(s.kind==='end'?' end':'');el.style.zIndex=i+1;
+let tx='';
+if(s.kind==='cover')tx=`<div class="eb"><i>&amp;</i>${s.eb}</div><div class="ti">${words(s.ti)}</div><div class="script">${s.script.replace('&','&amp;')}</div><div class="big">${s.big}</div>`;
+else if(s.kind==='end')tx=`<div class="eb"><i>&amp;</i>All 43 picks, with times</div><div class="ti">${words(s.ti)}</div><div class="st">${s.st}</div><div class="cta">Link in bio</div><div class="phone">904-309-9303</div>`;
+else tx=`<div class="eb"><i>&amp;</i>${s.eb}</div><div class="ti">${words(s.ti)}</div><div class="st">${s.st}</div><div class="rows">${s.rows.map(r=>`<div class="row"><span class="lb">${r[0]}</span><span class="ld"></span><span class="dt">${r[1]}</span></div>`).join('')}</div>`;
+el.innerHTML=`<div class="ph"><img src="img/${s.img}.jpg" style="object-position:${s.pos}"></div><div class="tx">${tx}</div>`;
+st.appendChild(el);s.el=el;});
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const ramp=(u,a,d)=>eo((u-a)/d);
+window.render=function(T){
+ const t=Math.max(0,T-0.5); // first 0.5s holds the cover frame
+ S.forEach((s,i)=>{const u=t-s.s,el=s.el;const TR=0.75;
+  const vis=(i===0&&t<s.d+TR)||(u>-0.01&&u<s.d+TR);el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+  const img=el.querySelector('.ph img'),ph=el.querySelector('.ph');
+  const k=cl((u+ (i===0?0:0))/(s.d+TR));
+  img.style.transform=`scale(${1.05+0.09*k}) translateY(${-14*k}px)`;
+  // photo entrance: curtain reveal downward + settle
+  const pin=i===0?1:eio(u/TR);
+  ph.style.opacity=pin;img.style.transform=`scale(${1.05+0.09*k+0.10*(1-pin)}) translateY(${-14*k}px)`;
+  el.style.opacity=1;
+  // text
+  const tx=el.querySelector('.tx');
+  const settled=i===0&&T<0.5?99:u;
+  const a=i===0?-9:settled; // cover text already present
+  const g=q=>i===0?1:q;
+  const out=eio((u-(s.d-0.05))/0.55);
+  const isLast=i===S.length-1;
+  tx.style.opacity=isLast?1:1-out;tx.style.transform=`translateY(${-36*(isLast?0:out)}px)`;
+  const eb=tx.querySelector('.eb');if(eb){const p=g(ramp(a,0.3,0.5));eb.style.opacity=p;eb.style.transform=`translateX(${(1-p)*-24}px)`}
+  tx.querySelectorAll('.w>span').forEach((w,j)=>{const p=g(ramp(a,0.42+0.09*j,0.6));w.style.transform=`translateY(${(1-p)*105}%)`});
+  const sub=tx.querySelector('.st,.script');if(sub){const p=g(ramp(a,0.85,0.6));sub.style.opacity=p;sub.style.transform=`translateY(${(1-p)*18}px)`}
+  const big=tx.querySelector('.big,.cta');if(big){const p=g(ramp(a,1.15,0.6));big.style.opacity=p;big.style.transform=`translateY(${(1-p)*18}px)`}
+  const ph2=tx.querySelector('.phone');if(ph2){const p=ramp(a,1.4,0.6);ph2.style.opacity=p}
+  tx.querySelectorAll('.row').forEach((r,j)=>{const b=1.2+0.28*j;
+   const p1=ramp(a,b,0.5),p2=ramp(a,b+0.15,0.55),p3=ramp(a,b+0.35,0.5);
+   const lb=r.querySelector('.lb'),ld=r.querySelector('.ld'),dt=r.querySelector('.dt');
+   lb.style.opacity=p1;lb.style.transform=`translateX(${(1-p1)*-28}px)`;
+   ld.style.transform=`scaleX(${p2})`;
+   dt.style.opacity=p3;dt.style.transform=`translateY(${(1-p3)*14}px)`;});
+ });
+};
+window.TOTAL+=0.5;
+render(0);
+</script></body></html>
