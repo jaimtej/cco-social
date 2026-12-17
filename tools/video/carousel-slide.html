@@ -13,15 +13,17 @@ html,body{margin:0}
 .eb i{font:italic 500 32px CormI;letter-spacing:0;margin-right:14px}
 .ti{font:500 92px/1.02 Corm;margin-top:18px}
 .st{font:italic 500 46px/1.15 CormI;color:#e6e1d5;margin-top:10px}
+.cr{position:absolute;left:80px;top:758px;font:400 17px Jost;letter-spacing:.06em;color:#b9b4a6;z-index:5}
 .ft{position:absolute;left:80px;right:80px;bottom:56px;font:500 19px Jost;letter-spacing:.3em;color:#9d9886;text-transform:uppercase}
 #s.ever{background:#1F3F38}.ever .tx{top:430px}.rule{width:150px;height:2px;background:#cfc8b4;margin-bottom:40px}
 .url{font:500 30px Jost;letter-spacing:.08em;margin-top:46px;border:2px solid #cfc8b4;display:inline-block;padding:20px 30px}
 .sm{font:400 28px Jost;color:#cfc8b4;margin-top:40px}
+*{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1 !important}
 </style></head><body><div id="s"></div>
 <script>
 const q=new URLSearchParams(location.search);const g=k=>q.get(k)||'';
 const s=document.getElementById('s');
 if(g('ever'))s.classList.add('ever');
 s.innerHTML=(g('img')?`<div class="ph" style="background-image:url(${g('img')});background-position:${g('pos')||'50% 50%'}"></div>`:'')+
-`<img class="mono" src="file:///home/claude/ferrell/build/mono-cream.svg"><div class="ct">${g('n')}</div><div class="tx">${g('ever')?'<div class="rule"></div>':''}<div class="eb"><i>&amp;</i>${g('eb')}</div><div class="ti">${g('ti')}</div><div class="st">${g('st')}</div>${g('url')?`<div class="url">${g('url')}</div>`:''}${g('sm')?`<div class="sm">${g('sm')}</div>`:''}</div><div class="ft">Carrie &amp; Co. &nbsp;|&nbsp; Keller Williams Real Estate</div>`;
+(g('cr')?`<div class="cr">${g('cr')}</div>`:'')+`<img class="mono" src="file:///home/claude/ferrell/build/mono-cream.svg"><div class="ct">${g('n')}</div><div class="tx">${g('ever')?'<div class="rule"></div>':''}<div class="eb"><i>&amp;</i>${g('eb')}</div><div class="ti">${g('ti')}</div><div class="st">${g('st')}</div>${g('url')?`<div class="url">${g('url')}</div>`:''}${g('sm')?`<div class="sm">${g('sm')}</div>`:''}</div><div class="ft">Carrie &amp; Co. &nbsp;|&nbsp; Keller Williams Real Estate</div>`;
 </script></body></html>
